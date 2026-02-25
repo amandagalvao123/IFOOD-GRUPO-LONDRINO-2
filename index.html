@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard iFood – Grupo Londrino (Jan/2026)</title>
+  <style>
+    /* --- estilos incorporados (derivados de site/styles.css) --- */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+    header {
+      background-color: #0055a5;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+    nav li {
+      margin-right: 15px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    main {
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    h2 {
+      color: #0055a5;
+      margin-top: 40px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    table th {
+      background-color: #0055a5;
+      color: white;
+      cursor: pointer;
+    }
+    table tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+    #searchInput {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    footer {
+      text-align: center;
+      padding: 10px;
+      background-color: #0055a5;
+      color: white;
+      margin-top: 40px;
+    }
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column;
+      }
+      nav li {
+        margin-bottom: 10px;
+      }
+    }
+    /* Navegação com cores de semáforo */
+    nav.nav-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    nav.nav-menu a.nav-button {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .nav-green { background-color: #2ecc71; color: #fff; }
+    .nav-blue { background-color: #3498db; color: #fff; }
+    .nav-yellow { background-color: #f1c40f; color: #333; }
+    .nav-red { background-color: #e74c3c; color: #fff; }
+    nav.nav-menu a.nav-button:hover { opacity: 0.85; }
+
+    /* Big numbers dashboard */
+    #dashboard { margin-top: 20px; }
+    .dashboard-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .dashboard-card {
+      flex: 1 1 200px;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .dashboard-card h3 {
+      margin: 0;
+      font-size: 14px;
+      color: #555;
+    }
+    .dashboard-card p {
+      margin: 8px 0 0;
+      font-size: 32px;
+      font-weight: bold;
+    }
+    .card-green { background-color: #e8f6ec; border-left: 8px solid #2ecc71; }
+    .card-blue { background-color: #e8f0fe; border-left: 8px solid #3498db; }
+    .card-yellow { background-color: #fff9e6; border-left: 8px solid #f1c40f; }
+    .card-red { background-color: #fdecea; border-left: 8px solid #e74c3c; }
+
+    /* Cores para células da tabela */
+    .cell-green { background-color: #e8f6ec; color: #2e7d32; font-weight: bold; }
+    .cell-yellow { background-color: #fff9e6; color: #856404; font-weight: bold; }
+    .cell-red { background-color: #fdecea; color: #a71d2a; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dashboard iFood – Grupo Londrino (Jan/2026)</h1>
+    <nav class="nav-menu">
+      <a href="#home" class="nav-button nav-green">Visão&nbsp;Geral</a>
+      <a href="#metricas" class="nav-button nav-blue">Tabela&nbsp;Interativa</a>
+      <a href="#melhores" class="nav-button nav-yellow">Melhores/Piores</a>
+      <a href="#links" class="nav-button nav-red">Planilhas</a>
+    </nav>
+  </header>
+  <main>
+    <!-- painel de big numbers -->
+    <section id="dashboard">
+      <div class="dashboard-cards">
+        <div class="dashboard-card card-green">
+          <h3>Pedidos</h3>
+          <p>39 073</p>
+        </div>
+        <div class="dashboard-card card-green">
+          <h3>Faturamento</h3>
+          <p>R$ 2 038 417,89</p>
+        </div>
+        <div class="dashboard-card card-blue">
+          <h3>Ticket&nbsp;médio</h3>
+          <p>R$ 53,66</p>
+        </div>
+        <div class="dashboard-card card-green">
+          <h3>Nota&nbsp;média</h3>
+          <p>4,73</p>
+        </div>
+        <div class="dashboard-card card-yellow">
+          <h3>Cancelamentos</h3>
+          <p>864</p>
+        </div>
+        <div class="dashboard-card card-red">
+          <h3>ROI&nbsp;médio</h3>
+          <p>–72,7 %</p>
+        </div>
+        <div class="dashboard-card card-yellow">
+          <h3>Super&nbsp;restaurantes</h3>
+          <p>4</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="home">
+      <h2>Visão Geral</h2>
+      <p>Em janeiro de 2026 o Grupo Londrino realizou <strong>39 073 pedidos</strong>, somando um faturamento de
+        <strong>R$ 2 038 417,89</strong>. O ticket médio foi de aproximadamente <strong>R$ 53,66</strong> e
+        <strong>11 020 novos clientes</strong> foram conquistados. A rede recebeu
+        <strong>5 035 avaliações</strong>, com nota média de <strong>4,73</strong> e um total de <strong>864 cancelamentos</strong>,
+        sendo 79 % iniciados pelos clientes.
+      </p>
+      <p>Os principais problemas identificados foram atrasos nas entregas e falta de itens, enquanto as lojas das
+        zonas Norte, Leste e Sul lideraram o faturamento. O programa Super contemplou quatro unidades, e apenas uma
+        campanha promocional apresentou ROI positivo. Estas informações são detalhadas nas seções a seguir.</p>
+
+      <h3>Sumário dos indicadores</h3>
+      <ul>
+        <li><strong>Lojas com melhores resultados:</strong> Biggs – Zona Norte liderou o faturamento (R$ 171 570,55); nota máxima em Biggs – Poke – Zona Leste, Biggs – Refeições – Saul Elkind e Isaias Burger – Alphaville; taxas de cancelamento mais baixas em Isaias Madre – Massas e Isaias Massas – Alphaville (0&nbsp;%).</li>
+        <li><strong>Piores desempenhos:</strong> Padoca da Dona Elza apresentou o maior cancelamento (15,15&nbsp;%) e a menor conversão (3,39&nbsp;%); Biggs – Burger registrou a pior nota média (3,77); Biggs – Poke – Zona Sul teve alta taxa de chamados (16,49&nbsp;%) e ROI muito negativo.</li>
+        <li><strong>Promoções:</strong> Quase todas as promoções tiveram ROI negativo; apenas Biggs – Açaí registrou retorno positivo (36,58&nbsp;%), indicando necessidade de revisar o investimento em campanhas.</li>
+        <li><strong>Conversão do funil:</strong> Lojas como Biggs – Av.&nbsp;Maringá e Biggs – Centro atingiram conversão acima de 29&nbsp;%, enquanto Padoca da Dona Elza e Biggs – Burger ficaram abaixo de 3,5&nbsp;%.</li>
+      </ul>
+    </section>
+    <section id="metricas">
+      <h2>Tabela Interativa</h2>
+      <p>Consulte abaixo todas as lojas da rede com seus principais indicadores. Clique nos cabeçalhos para
+        ordenar e utilize o campo de busca para filtrar resultados.</p>
+      <input type="text" id="searchInput" placeholder="Buscar loja..." />
+      <table id="dataTable">
+        <thead>
+          <tr>
+            <th>Loja</th>
+            <th>Pedidos</th>
+            <th>Faturamento (R$)</th>
+            <th>Ticket médio (R$)</th>
+            <th>Cancelamentos (%)</th>
+            <th>Nota média</th>
+            <th>Chamados (%)</th>
+            <th>ROI (%)</th>
+            <th>Conversão (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- início das linhas de dados geradas a partir dos relatórios -->
+<tr><td>Biggs - Av. Higienópolis</td><td>429</td><td>19.319,80</td><td>45,03</td><td>0.25%</td><td>4.77</td><td>2.57%</td><td>-79.87%</td><td>24.33%</td></tr>
+<tr><td>Biggs - Av. Maringá</td><td>1829</td><td>111.403,77</td><td>60,91</td><td>1.52%</td><td>4.48</td><td>5.31%</td><td>-73.25%</td><td>30.80%</td></tr>
+<tr><td>Biggs - Av. Santos Dumont</td><td>1822</td><td>90.205,11</td><td>49,51</td><td>0.53%</td><td>4.85</td><td>2.23%</td><td>-64.08%</td><td>29.25%</td></tr>
+<tr><td>Biggs - Açaí</td><td>1205</td><td>44.961,33</td><td>37,31</td><td>1.03%</td><td>4.72</td><td>3.81%</td><td>36.58%</td><td>23.69%</td></tr>
+<tr><td>Biggs - Burger</td><td>118</td><td>6.141,12</td><td>52,04</td><td>4.20%</td><td>3.77</td><td>13.60%</td><td>-92.14%</td><td>3.48%</td></tr>
+<tr><td>Biggs - Centro</td><td>2094</td><td>98.400,29</td><td>46,99</td><td>0.25%</td><td>4.78</td><td>3.39%</td><td>-76.73%</td><td>29.49%</td></tr>
+<tr><td>Biggs - Gleba Palhano</td><td>401</td><td>21.156,77</td><td>52,76</td><td>3.20%</td><td>4.61</td><td>9.02%</td><td>-62.02%</td><td>24.77%</td></tr>
+<tr><td>Biggs - Japa Food -  Av. Higienópolis</td><td>877</td><td>55.349,19</td><td>63,11</td><td>0.29%</td><td>4.74</td><td>2.67%</td><td>-84.03%</td><td>12.82%</td></tr>
+<tr><td>Biggs - Japa Food - Zona Leste</td><td>553</td><td>38.140,29</td><td>68,97</td><td>0.78%</td><td>4.54</td><td>4.70%</td><td>-64.56%</td><td>14.40%</td></tr>
+<tr><td>Biggs - Japa Food - Zona Sul</td><td>311</td><td>21.112,88</td><td>67,89</td><td>1.84%</td><td>4.57</td><td>12.30%</td><td>-73.19%</td><td>11.36%</td></tr>
+<tr><td>Biggs - Marmitas - Av. Maringá</td><td>1561</td><td>56.382,34</td><td>36,12</td><td>0.93%</td><td>4.84</td><td>3.12%</td><td>-80.70%</td><td>20.41%</td></tr>
+<tr><td>Biggs - Marmitas - Saul Elkind</td><td>215</td><td>7.609,15</td><td>35,39</td><td>1.06%</td><td>4.38</td><td>3.52%</td><td>-81.49%</td><td>11.79%</td></tr>
+<tr><td>Biggs - Marmitas - Zona Norte</td><td>371</td><td>13.482,70</td><td>36,34</td><td>2.21%</td><td>4.67</td><td>6.95%</td><td>-72.15%</td><td>12.04%</td></tr>
+<tr><td>Biggs - Massas e Pizzas - Paranaguá</td><td>35</td><td>2.364,47</td><td>67,56</td><td>5.98%</td><td>4.86</td><td>18.80%</td><td>-47.71%</td><td>3.72%</td></tr>
+<tr><td>Biggs - Pastel - Centro</td><td>215</td><td>9.482,05</td><td>44,10</td><td>1.31%</td><td>4.77</td><td>11.42%</td><td>-75.94%</td><td>17.20%</td></tr>
+<tr><td>Biggs - Pastel - Zona Leste</td><td>639</td><td>22.150,66</td><td>34,66</td><td>0.39%</td><td>4.81</td><td>5.07%</td><td>-75.08%</td><td>22.62%</td></tr>
+<tr><td>Biggs - Pastel - Zona Norte</td><td>641</td><td>23.877,93</td><td>37,25</td><td>1.16%</td><td>4.87</td><td>5.44%</td><td>-83.14%</td><td>16.07%</td></tr>
+<tr><td>Biggs - Pastel - Zona Sul</td><td>325</td><td>13.733,77</td><td>42,26</td><td>1.74%</td><td>4.46</td><td>10.16%</td><td>-71.93%</td><td>15.76%</td></tr>
+<tr><td>Biggs - Pizzaria - Catuaí</td><td>127</td><td>8.164,33</td><td>64,29</td><td>1.76%</td><td>4.55</td><td>6.28%</td><td>-52.26%</td><td>18.67%</td></tr>
+<tr><td>Biggs - Pizzaria - Gleba Palhano</td><td>406</td><td>26.294,40</td><td>64,76</td><td>0.95%</td><td>4.64</td><td>10.01%</td><td>-62.31%</td><td>19.96%</td></tr>
+<tr><td>Biggs - Pizzaria - Zona Leste</td><td>782</td><td>50.669,69</td><td>64,80</td><td>0.27%</td><td>4.77</td><td>4.33%</td><td>-67.94%</td><td>22.88%</td></tr>
+<tr><td>Biggs - Pizzaria - Zona Norte</td><td>1540</td><td>95.134,34</td><td>61,78</td><td>1.49%</td><td>4.65</td><td>5.70%</td><td>-68.65%</td><td>18.75%</td></tr>
+<tr><td>Biggs - Pizzaria - Zona Sul</td><td>1089</td><td>72.485,16</td><td>66,56</td><td>1.06%</td><td>4.68</td><td>6.13%</td><td>-55.89%</td><td>22.39%</td></tr>
+<tr><td>Biggs - Pizzas e Massas - Paranaguá</td><td>1099</td><td>67.689,98</td><td>61,59</td><td>1.79%</td><td>4.63</td><td>7.42%</td><td>-87.06%</td><td>25.17%</td></tr>
+<tr><td>Biggs - Poke - Av. Higienópolis</td><td>225</td><td>15.022,08</td><td>66,76</td><td>0.14%</td><td>4.86</td><td>2.09%</td><td>-72.20%</td><td>7.74%</td></tr>
+<tr><td>Biggs - Poke - Zona Leste</td><td>115</td><td>7.548,27</td><td>65,64</td><td>0.62%</td><td>5.00</td><td>4.05%</td><td>-24.26%</td><td>9.04%</td></tr>
+<tr><td>Biggs - Poke - Zona Sul</td><td>55</td><td>3.251,78</td><td>59,12</td><td>2.58%</td><td>4.00</td><td>16.49%</td><td>-83.82%</td><td>6.17%</td></tr>
+<tr><td>Biggs - Refeições - Saul Elkind</td><td>115</td><td>3.893,90</td><td>33,86</td><td>1.53%</td><td>5.00</td><td>3.07%</td><td>-86.38%</td><td>9.40%</td></tr>
+<tr><td>Biggs - Refeições - Zona Leste</td><td>304</td><td>12.604,21</td><td>41,46</td><td>0.41%</td><td>4.85</td><td>3.41%</td><td>-65.44%</td><td>16.58%</td></tr>
+<tr><td>Biggs - Refeições - Zona Norte</td><td>386</td><td>16.390,62</td><td>42,46</td><td>1.28%</td><td>4.33</td><td>6.67%</td><td>-71.04%</td><td>15.47%</td></tr>
+<tr><td>Biggs - Refeições - Zona Sul</td><td>137</td><td>6.636,17</td><td>48,44</td><td>1.64%</td><td>3.91</td><td>10.38%</td><td>-56.57%</td><td>12.80%</td></tr>
+<tr><td>Biggs - Santo Amaro</td><td>1365</td><td>70.566,39</td><td>51,70</td><td>0.91%</td><td>4.63</td><td>4.89%</td><td>-72.74%</td><td>20.07%</td></tr>
+<tr><td>Biggs - Saul Elkind</td><td>999</td><td>48.652,81</td><td>48,70</td><td>0.95%</td><td>4.64</td><td>5.25%</td><td>-73.00%</td><td>17.26%</td></tr>
+<tr><td>Biggs - Zona Leste</td><td>2389</td><td>124.056,10</td><td>51,93</td><td>0.53%</td><td>4.69</td><td>3.90%</td><td>-81.90%</td><td>28.07%</td></tr>
+<tr><td>Biggs - Zona Norte</td><td>3292</td><td>171.570,55</td><td>52,12</td><td>1.06%</td><td>4.66</td><td>3.55%</td><td>-78.24%</td><td>22.64%</td></tr>
+<tr><td>Biggs - Zona Sul</td><td>1970</td><td>108.414,22</td><td>55,03</td><td>0.97%</td><td>4.65</td><td>5.89%</td><td>-74.61%</td><td>21.05%</td></tr>
+<tr><td>Burger Isaias - Madre</td><td>140</td><td>8.147,68</td><td>58,20</td><td>0.85%</td><td>4.74</td><td>3.17%</td><td>-73.04%</td><td>10.72%</td></tr>
+<tr><td>China Biggs - Av. Higienópolis</td><td>1345</td><td>45.044,96</td><td>33,49</td><td>0.38%</td><td>4.73</td><td>1.27%</td><td>-91.67%</td><td>24.57%</td></tr>
+<tr><td>China Biggs - Zona Leste</td><td>478</td><td>17.288,88</td><td>36,17</td><td>0.58%</td><td>4.63</td><td>4.12%</td><td>-84.79%</td><td>19.47%</td></tr>
+<tr><td>China Biggs - Zona Sul</td><td>581</td><td>19.546,51</td><td>33,64</td><td>1.26%</td><td>4.75</td><td>5.61%</td><td>-90.50%</td><td>22.12%</td></tr>
+<tr><td>Isaias - Burger</td><td>156</td><td>9.159,57</td><td>58,72</td><td>1.34%</td><td>4.68</td><td>8.25%</td><td>-70.15%</td><td>11.99%</td></tr>
+<tr><td>Isaias - Japan Food</td><td>135</td><td>7.706,90</td><td>57,09</td><td>1.34%</td><td>4.39</td><td>2.67%</td><td>-68.08%</td><td>5.93%</td></tr>
+<tr><td>Isaias - Massas</td><td>49</td><td>3.317,78</td><td>67,71</td><td>2.38%</td><td>4.86</td><td>5.36%</td><td>-42.16%</td><td>5.37%</td></tr>
+<tr><td>Isaias - Pizzas</td><td>1143</td><td>67.661,13</td><td>59,20</td><td>0.92%</td><td>4.63</td><td>6.23%</td><td>-84.96%</td><td>25.58%</td></tr>
+<tr><td>Isaias - Poke</td><td>161</td><td>10.866,00</td><td>67,49</td><td>0.86%</td><td>4.96</td><td>4.15%</td><td>-75.41%</td><td>7.61%</td></tr>
+<tr><td>Isaias - Refeições</td><td>290</td><td>17.517,97</td><td>60,41</td><td>1.50%</td><td>4.36</td><td>5.07%</td><td>-68.61%</td><td>12.03%</td></tr>
+<tr><td>Isaias Burger - Alphaville</td><td>106</td><td>7.495,00</td><td>70,71</td><td>1.97%</td><td>5.00</td><td>7.13%</td><td>-64.12%</td><td>13.60%</td></tr>
+<tr><td>Isaias Japan Food - Alphaville</td><td>50</td><td>3.939,91</td><td>78,80</td><td>3.53%</td><td>4.75</td><td>4.71%</td><td>-17.38%</td><td>6.00%</td></tr>
+<tr><td>Isaias Madre - Japan e Poke</td><td>335</td><td>22.911,18</td><td>68,39</td><td>1.08%</td><td>4.62</td><td>3.34%</td><td>-80.33%</td><td>9.70%</td></tr>
+<tr><td>Isaias Madre - Massas</td><td>54</td><td>4.031,40</td><td>74,66</td><td>0.00%</td><td>5.00</td><td>3.07%</td><td>-71.47%</td><td>5.91%</td></tr>
+<tr><td>Isaias Massas - Alphaville</td><td>31</td><td>2.189,80</td><td>70,64</td><td>0.00%</td><td>4.86</td><td>13.25%</td><td>-47.15%</td><td>7.26%</td></tr>
+<tr><td>Isaias Pizzas - Alphaville</td><td>609</td><td>42.916,83</td><td>70,47</td><td>1.19%</td><td>4.79</td><td>6.35%</td><td>-76.29%</td><td>29.47%</td></tr>
+<tr><td>Isaias Poke - Alphaville</td><td>65</td><td>5.393,41</td><td>82,98</td><td>2.34%</td><td>4.50</td><td>5.61%</td><td>-44.45%</td><td>8.04%</td></tr>
+<tr><td>Lanches Biggs 88</td><td>644</td><td>31.244,71</td><td>48,52</td><td>0.16%</td><td>4.77</td><td>2.77%</td><td>-78.30%</td><td>20.37%</td></tr>
+<tr><td>Marmitas Biggs - Santo Amaro</td><td>241</td><td>10.537,88</td><td>43,73</td><td>2.11%</td><td>4.73</td><td>7.10%</td><td>-80.71%</td><td>10.26%</td></tr>
+<tr><td>Marmitas Biggs 88</td><td>349</td><td>11.117,61</td><td>31,86</td><td>0.54%</td><td>4.67</td><td>3.69%</td><td>-91.52%</td><td>16.11%</td></tr>
+<tr><td>Padoca da Dona Elza</td><td>26</td><td>921,61</td><td>35,45</td><td>15.15%</td><td>5.00</td><td>3.03%</td><td>-4.60%</td><td>3.39%</td></tr>
+<tr><td>Pizza Biggs - Santo Amaro</td><td>112</td><td>6.071,82</td><td>54,21</td><td>1.16%</td><td>5.00</td><td>5.43%</td><td>-83.17%</td><td>6.92%</td></tr>
+<tr><td>Pizza Biggs 88</td><td>358</td><td>21.742,61</td><td>60,73</td><td>0.57%</td><td>4.64</td><td>5.22%</td><td>-54.82%</td><td>21.76%</td></tr>
+<tr><td>Refeições Biggs 88</td><td>63</td><td>3.420,05</td><td>54,29</td><td>0.61%</td><td>4.67</td><td>3.66%</td><td>-50.07%</td><td>9.24%</td></tr>
+<tr><td>Refeições Isaias - Madre</td><td>366</td><td>25.558,05</td><td>69,83</td><td>0.91%</td><td>4.43</td><td>3.73%</td><td>-65.06%</td><td>15.35%</td></tr>
+<tr><td>Robs</td><td>1150</td><td>68.350,02</td><td>59,43</td><td>0.33%</td><td>4.87</td><td>0.00%</td><td>-89.16%</td><td>17.99%</td></tr>
+          <!-- fim das linhas de dados -->
+        </tbody>
+      </table>
+    </section>
+    <section id="melhores">
+      <h2>Melhores e Piores Desempenhos</h2>
+      <p>Os quadros abaixo destacam as lojas com melhores e piores números em cada métrica.</p>
+      <h3>Faturamento</h3>
+      <table>
+        <thead><tr><th>Melhores</th><th>Faturamento (R$)</th><th>Piores</th><th>Faturamento (R$)</th></tr></thead>
+        <tbody>
+          <tr><td>Biggs – Zona Norte</td><td>171 570,55</td><td>Padoca da Dona Elza</td><td>921,61</td></tr>
+          <tr><td>Biggs – Zona Leste</td><td>124 056,10</td><td>Isaias Massas – Alphaville</td><td>2 189,80</td></tr>
+          <tr><td>Biggs – Av. Maringá</td><td>111 403,77</td><td>Biggs – Massas e Pizzas – Paranaguá</td><td>2 364,47</td></tr>
+          <tr><td>Biggs – Zona Sul</td><td>108 414,22</td><td>Biggs – Poke – Zona Sul</td><td>3 251,78</td></tr>
+          <tr><td>Biggs – Centro</td><td>98 400,29</td><td>Isaias – Massas</td><td>3 317,78</td></tr>
+        </tbody>
+      </table>
+      <h3>Ticket médio</h3>
+      <table>
+        <thead><tr><th>Melhores</th><th>Ticket médio (R$)</th><th>Piores</th><th>Ticket médio (R$)</th></tr></thead>
+        <tbody>
+          <tr><td>Isaias Poke – Alphaville</td><td>82,98</td><td>Marmitas Biggs 88</td><td>31,86</td></tr>
+          <tr><td>Isaias Japan Food – Alphaville</td><td>78,80</td><td>China Biggs – Av. Higienópolis</td><td>33,49</td></tr>
+          <tr><td>Isaias Madre – Massas</td><td>74,66</td><td>China Biggs – Zona Sul</td><td>33,64</td></tr>
+          <tr><td>Isaias Burger – Alphaville</td><td>70,71</td><td>Biggs – Refeições – Saul Elkind</td><td>33,86</td></tr>
+          <tr><td>Isaias Massas – Alphaville</td><td>70,64</td><td>Biggs – Pastel – Zona Leste</td><td>34,66</td></tr>
+        </tbody>
+      </table>
+      <h3>Taxa de cancelamento</h3>
+      <table>
+        <thead><tr><th>Melhores</th><th>Cancelamentos (%)</th><th>Piores</th><th>Cancelamentos (%)</th></tr></thead>
+        <tbody>
+          <tr><td>Isaias Madre – Massas</td><td>0,00 %</td><td>Padoca da Dona Elza</td><td>15,15 %</td></tr>
+          <tr><td>Isaias Massas – Alphaville</td><td>0,00 %</td><td>Biggs – Massas e Pizzas – Paranaguá</td><td>5,98 %</td></tr>
+          <tr><td>Biggs – Poke – Av. Higienópolis</td><td>0,14 %</td><td>Biggs – Burger</td><td>4,20 %</td></tr>
+          <tr><td>Lanches Biggs 88</td><td>0,16 %</td><td>Isaias Japan Food – Alphaville</td><td>3,53 %</td></tr>
+          <tr><td>Biggs – Centro</td><td>0,25 %</td><td>Biggs – Gleba Palhano</td><td>3,20 %</td></tr>
+        </tbody>
+      </table>
+      <h3>Avaliações</h3>
+      <table>
+        <thead><tr><th>Melhores</th><th>Nota média</th><th>Piores</th><th>Nota média</th></tr></thead>
+        <tbody>
+          <tr><td>Biggs – Poke – Zona Leste</td><td>5,00</td><td>Biggs – Burger</td><td>3,77</td></tr>
+          <tr><td>Biggs – Refeições – Saul Elkind</td><td>5,00</td><td>Biggs – Refeições – Zona Sul</td><td>3,91</td></tr>
+          <tr><td>Isaias Burger – Alphaville</td><td>5,00</td><td>Biggs – Poke – Zona Sul</td><td>4,00</td></tr>
+          <tr><td>Isaias Madre – Massas</td><td>5,00</td><td>Biggs – Refeições – Zona Norte</td><td>4,33</td></tr>
+          <tr><td>Padoca da Dona Elza</td><td>5,00</td><td>Isaias – Refeições</td><td>4,36</td></tr>
+        </tbody>
+      </table>
+      <h3>Taxa de chamados</h3>
+      <table>
+        <thead><tr><th>Melhores</th><th>Chamados (%)</th><th>Piores</th><th>Chamados (%)</th></tr></thead>
+        <tbody>
+          <tr><td>Robs</td><td>0,00 %</td><td>Biggs – Massas e Pizzas – Paranaguá</td><td>18,80 %</td></tr>
+          <tr><td>China Biggs – Av. Higienópolis</td><td>1,27 %</td><td>Biggs – Poke – Zona Sul</td><td>16,49 %</td></tr>
+          <tr><td>Biggs – Poke – Av. Higienópolis</td><td>2,09 %</td><td>Biggs – Burger</td><td>13,60 %</td></tr>
+          <tr><td>Biggs – Av. Santos Dumont</td><td>2,23 %</td><td>Isaias Massas – Alphaville</td><td>13,25 %</td></tr>
+          <tr><td>Biggs – Av. Higienópolis</td><td>2,57 %</td><td>Biggs – Japa Food – Zona Sul</td><td>12,30 %</td></tr>
+        </tbody>
+      </table>
+      <h3>ROI de promoções</h3>
+      <table>
+        <thead><tr><th>Melhores</th><th>ROI (%)</th><th>Piores</th><th>ROI (%)</th></tr></thead>
+        <tbody>
+          <tr><td>Biggs – Açaí</td><td>+36,58 %</td><td>Biggs – Burger</td><td>–92,14 %</td></tr>
+          <tr><td>Padoca da Dona Elza</td><td>–4,60 %</td><td>China Biggs – Av. Higienópolis</td><td>–91,67 %</td></tr>
+          <tr><td>Isaias Japan Food – Alphaville</td><td>–17,38 %</td><td>Marmitas Biggs 88</td><td>–91,52 %</td></tr>
+          <tr><td>Biggs – Poke – Zona Leste</td><td>–24,26 %</td><td>China Biggs – Zona Sul</td><td>–90,50 %</td></tr>
+          <tr><td>Isaias – Massas</td><td>–42,16 %</td><td>Robs</td><td>–89,16 %</td></tr>
+        </tbody>
+      </table>
+      <h3>Conversão do funil</h3>
+      <table>
+        <thead><tr><th>Melhores</th><th>Conversão (%)</th><th>Piores</th><th>Conversão (%)</th></tr></thead>
+        <tbody>
+          <tr><td>Biggs – Av. Maringá</td><td>30,80 %</td><td>Padoca da Dona Elza</td><td>3,39 %</td></tr>
+          <tr><td>Biggs – Centro</td><td>29,49 %</td><td>Biggs – Burger</td><td>3,48 %</td></tr>
+          <tr><td>Isaias Pizzas – Alphaville</td><td>29,47 %</td><td>Biggs – Massas e Pizzas – Paranaguá</td><td>3,72 %</td></tr>
+          <tr><td>Biggs – Av. Santos Dumont</td><td>29,25 %</td><td>Isaias – Massas</td><td>5,37 %</td></tr>
+          <tr><td>Biggs – Zona Leste</td><td>28,07 %</td><td>Isaias Madre – Massas</td><td>5,91 %</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section id="links">
+      <h2>Planilhas Originais</h2>
+      <p>Os relatórios em Excel utilizados para esta análise podem ser baixados nos links abaixo:</p>
+      <ul>
+        <li><a href="relatorio vendas ifood jan.xlsx" download>relatorio vendas ifood jan.xlsx</a></li>
+        <li><a href="relatorio cancelamentos jan.xlsx" download>relatorio cancelamentos jan.xlsx</a></li>
+        <li><a href="relatorio super.xlsx" download>relatorio super.xlsx</a></li>
+        <li><a href="relatorio avaliacoes lojas ifood jan.xlsx" download>relatorio avaliacoes lojas ifood jan.xlsx</a></li>
+        <li><a href="relatorio comentarios e avaliacoes pedidos.xlsx" download>relatorio comentarios e avaliacoes pedidos.xlsx</a></li>
+        <li><a href="relatorio cardapio ifood jan.xlsx" download>relatorio cardapio ifood jan.xlsx</a></li>
+        <li><a href="relatorio promocoes ifood jan.xlsx" download>relatorio promocoes ifood jan.xlsx</a></li>
+        <li><a href="relatorio clientes ifood.xlsx" download>relatorio clientes ifood.xlsx</a></li>
+        <li><a href="relatorio negociacoes jan.xlsx" download>relatorio negociacoes jan.xlsx</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>Dashboard desenvolvido para o Grupo Londrino – Janeiro/2026.</p>
+  </footer>
+  <script>
+    // --- script incorporado (derivado de site/script.js) ---
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('searchInput');
+      const table = document.getElementById('dataTable');
+      const headers = table.querySelectorAll('th');
+      const tbody = table.querySelector('tbody');
+      const sortState = {};
+      headers.forEach((th, index) => {
+        sortState[index] = true;
+        th.addEventListener('click', () => {
+          sortTableByColumn(table, index, sortState[index]);
+          sortState[index] = !sortState[index];
+        });
+      });
+      searchInput.addEventListener('input', () => {
+        const filter = searchInput.value.toLowerCase();
+        const rows = tbody.getElementsByTagName('tr');
+        for (let i = 0; i < rows.length; i++) {
+          const row = rows[i];
+          const cells = row.getElementsByTagName('td');
+          let match = false;
+          for (let j = 0; j < cells.length; j++) {
+            const cellText = cells[j].textContent || cells[j].innerText;
+            if (cellText.toLowerCase().indexOf(filter) > -1) {
+              match = true;
+              break;
+            }
+          }
+          row.style.display = match ? '' : 'none';
+        }
+      });
+      function sortTableByColumn(table, columnIndex, ascending) {
+        const tbody = table.tBodies[0];
+        const rowsArray = Array.from(tbody.querySelectorAll('tr'));
+        rowsArray.sort((rowA, rowB) => {
+          const cellA = rowA.children[columnIndex].innerText.trim();
+          const cellB = rowB.children[columnIndex].innerText.trim();
+          let valA = cellA;
+          let valB = cellB;
+          const percentRegex = /%$/;
+          const numberRegex = /^-?[0-9]+([.,][0-9]+)?/;
+          if (percentRegex.test(cellA) && percentRegex.test(cellB)) {
+            valA = parseFloat(cellA.replace('%','').replace('.','').replace(',','.'));
+            valB = parseFloat(cellB.replace('%','').replace('.','').replace(',','.'));
+          } else if (numberRegex.test(cellA.replace('.','').replace(',',''))) {
+            const normalize = (str) => parseFloat(str.replace('%','').replace(/\./g,'').replace(',','.'));
+            valA = normalize(cellA);
+            valB = normalize(cellB);
+          } else {
+            valA = cellA.toLowerCase();
+            valB = cellB.toLowerCase();
+          }
+          if (valA < valB) return ascending ? -1 : 1;
+          if (valA > valB) return ascending ? 1 : -1;
+          return 0;
+        });
+        rowsArray.forEach(row => tbody.appendChild(row));
+      }
+
+      // Função para aplicar classes de cor às células de cada métrica
+      function applyCellColors() {
+        const body = document.querySelector('#dataTable tbody');
+        const rows = body.querySelectorAll('tr');
+        rows.forEach(row => {
+          const cells = row.children;
+          // parse valores numéricos
+          const faturamento = parseFloat(cells[2].innerText.replace(/\./g, '').replace(',', '.'));
+          const ticket = parseFloat(cells[3].innerText.replace(/\./g, '').replace(',', '.'));
+          const cancelPct = parseFloat(cells[4].innerText.replace('%','').replace(',', '.'));
+          const nota = parseFloat(cells[5].innerText.replace(',', '.'));
+          const chamadosPct = parseFloat(cells[6].innerText.replace('%','').replace(',', '.'));
+          const roiVal = parseFloat(cells[7].innerText.replace('%','').replace(',', '.'));
+          const convPct = parseFloat(cells[8].innerText.replace('%','').replace(',', '.'));
+          // função para definir classe
+          const setColor = (cell, cls) => {
+            cell.classList.remove('cell-green','cell-yellow','cell-red');
+            cell.classList.add(cls);
+          };
+          // Faturamento: >50k verde, 20-50k amarelo, <20k vermelho
+          if (faturamento > 50000) setColor(cells[2], 'cell-green');
+          else if (faturamento > 20000) setColor(cells[2], 'cell-yellow');
+          else setColor(cells[2], 'cell-red');
+          // Ticket médio: >60 verde, 40-60 amarelo, <40 vermelho
+          if (ticket > 60) setColor(cells[3], 'cell-green');
+          else if (ticket >= 40) setColor(cells[3], 'cell-yellow');
+          else setColor(cells[3], 'cell-red');
+          // Cancelamentos: <1 verde, 1-3 amarelo, >3 vermelho
+          if (cancelPct < 1) setColor(cells[4], 'cell-green');
+          else if (cancelPct < 3) setColor(cells[4], 'cell-yellow');
+          else setColor(cells[4], 'cell-red');
+          // Nota média: >4.8 verde, 4.5-4.8 amarelo, <4.5 vermelho
+          if (nota > 4.8) setColor(cells[5], 'cell-green');
+          else if (nota >= 4.5) setColor(cells[5], 'cell-yellow');
+          else setColor(cells[5], 'cell-red');
+          // Chamados: <3 verde, 3-7 amarelo, >7 vermelho
+          if (chamadosPct < 3) setColor(cells[6], 'cell-green');
+          else if (chamadosPct < 7) setColor(cells[6], 'cell-yellow');
+          else setColor(cells[6], 'cell-red');
+          // ROI: >0 verde, -25 a 0 amarelo, < -25 vermelho
+          if (roiVal > 0) setColor(cells[7], 'cell-green');
+          else if (roiVal > -25) setColor(cells[7], 'cell-yellow');
+          else setColor(cells[7], 'cell-red');
+          // Conversão: >25 verde, 15-25 amarelo, <15 vermelho
+          if (convPct > 25) setColor(cells[8], 'cell-green');
+          else if (convPct >= 15) setColor(cells[8], 'cell-yellow');
+          else setColor(cells[8], 'cell-red');
+        });
+      }
+
+      // Aplicar cores assim que a página carrega
+      applyCellColors();
+    });
+  </script>
+</body>
+</html>
